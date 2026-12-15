@@ -1,5 +1,6 @@
 "use client";
 
+import { SourceLink } from "@/components/source-link";
 import { useState } from "react";
 import { useBranding } from "@/components/branding-provider";
 import { LanguageSelector } from "@/components/language-selector";
@@ -29,7 +30,7 @@ export function AuthShell({
     <div className="min-h-dvh bg-[#f1f4fa] pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-neutral-900 sm:px-6 sm:py-6 lg:flex lg:items-center lg:px-10 lg:py-10">
       <main className="mx-auto grid min-h-dvh w-full max-w-4xl grid-rows-[auto_1fr] overflow-hidden bg-white sm:min-h-0 sm:grid-rows-none sm:rounded-4xl lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
         <section className="flex flex-col p-7 sm:p-10 lg:p-14">
-          <div className="flex items-center gap-2">
+          <div className="installation-wordmark flex items-center gap-2">
             <span className="flex items-center justify-center overflow-hidden">
               {iconFailed ? (
                 <Icon className="h-8 w-8 text-blue-600" />
@@ -91,6 +92,7 @@ export function AuthShell({
               {footer}
             </div>
           )}
+          <div className="mt-6"><SourceLink /></div>
           <div className="mt-auto pt-8 lg:hidden">
             <LanguageSelector variant="text" />
           </div>

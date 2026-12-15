@@ -9,10 +9,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Bundle app modules (a list of `export ... from "./src/..."` lines) with the runtime SQLite
 // driver and migrate helper, and import the result. The returned `newDatabase` applies the real
 // migrations to an in-memory database, so tests exercise actual queries on the real schema.
-export async function loadApp(name, exportLines, { mocks = {} } = {}) {
+export async function loadApp(name, exportLines, { mocks = {}, define = {} } = {}) {
 	const directory = mkdtempSync(join(root, "node_modules", `${name}-test-`));
 	after(() => rmSync(directory, { recursive: true, force: true }));
 	await build({
+		define,
 		stdin: {
 			contents: `
 				export { SqliteDatabase } from "./server/runtime/sqlite-database.ts";

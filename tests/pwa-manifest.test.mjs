@@ -43,7 +43,7 @@ test("manifest keeps the existing any-purpose icons", async () => {
 test("manifest theme_color matches the light viewport theme colour", async () => {
 	const manifest = await loadManifest();
 	const layout = readFileSync(join(root, "src/app/layout.tsx"), "utf8");
-	const light = layout.match(/prefers-color-scheme: light\)", color: "(#[0-9a-f]{6})"/i)?.[1];
+	const light = layout.split("] : [").at(-1).match(/prefers-color-scheme: light\)", color: "(#[0-9a-f]{6})"/i)?.[1];
 	assert.ok(light);
 	assert.equal(manifest.theme_color, light);
 });

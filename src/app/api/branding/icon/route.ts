@@ -1,3 +1,4 @@
+import { coachMax } from "@/lib/edition";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { appSettings } from "@/db/schema";
@@ -9,7 +10,8 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 async function getDefaultIcon(env: CloudflareEnv): Promise<Response> {
-	const asset = await env.ASSETS.fetch("https://mailflare.local/icon-96.png");
+	const assetPath = coachMax ? "https://mailflare.local/brand-favicon.svg" : "https://mailflare.local/icon-96.png";
+	const asset = await env.ASSETS.fetch(assetPath);
 	const headers = new Headers(asset.headers);
 	// The asset binding defaults to revalidation; this endpoint uses a versioned URL on changes.
 	if (asset.ok) headers.set("Cache-Control", "public, max-age=3600");

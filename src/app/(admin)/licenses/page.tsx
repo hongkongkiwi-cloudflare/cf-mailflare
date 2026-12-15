@@ -1,3 +1,5 @@
+import { SourceLink } from "@/components/source-link";
+import { selfHosted } from "@/lib/edition";
 import { getServerTranslator } from "@/lib/i18n/server";
 import { Check, ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -12,6 +14,14 @@ import { LicenseActivation } from "./license-activation";
 import { LICENSE_PLANS } from "./utils";
 
 export default async function LicensesPage() {
+  if (selfHosted) return (
+    <section className="space-y-4 text-fg">
+      <h1 className="text-2xl font-semibold">Self-hosted Mailflare</h1>
+      <p>This community fork includes custom branding, unlimited accounts, shared mailboxes and email forwarding.</p>
+      <p>Modified by hongkongkiwi under the GNU AGPL v3. Upstream Mailflare © 2026 Hieu Nguyen. Provided without warranty.</p>
+      <SourceLink />
+    </section>
+  );
   const t = await getServerTranslator();
   return (
     <div className="space-y-6">

@@ -1,8 +1,10 @@
+import { selfHosted } from "@/lib/edition";
 import { eq } from "drizzle-orm";
 import type { AppDatabase } from "@/db";
 import { licenseSettings } from "@/db/schema";
 
 export async function isTeamMailboxSharingEnabled(db: AppDatabase): Promise<boolean> {
+	if (selfHosted) return true;
 	try {
 		const [license] = await db
 			.select({ plan: licenseSettings.plan, state: licenseSettings.state })

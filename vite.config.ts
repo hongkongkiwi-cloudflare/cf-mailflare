@@ -1,10 +1,19 @@
+import { execFileSync } from "node:child_process";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
 import lintConfig from "./lint.config";
 
+const edition = process.env.MAILFLARE_EDITION || "community";
+if (!["community", "self-hosted", "coachmax"].includes(edition)) throw new Error("Unknown Mailflare edition");
+const revision = edition === "community" ? "self-hosted" : execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+
 export default defineConfig({
+	define: {
+		__MAILFLARE_EDITION__: JSON.stringify(edition),
+		__MAILFLARE_REVISION__: JSON.stringify(revision),
+	},
 	// Keep the existing source formatting while adopting Vite+ checks.
 	check: { fmt: false },
 	lint: { ...lintConfig, options: { typeAware: true, typeCheck: true } },

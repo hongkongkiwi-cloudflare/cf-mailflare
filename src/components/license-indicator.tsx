@@ -1,5 +1,7 @@
 "use client";
 
+import { SourceLink } from "@/components/source-link";
+import { selfHosted } from "@/lib/edition";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
@@ -8,6 +10,10 @@ import { loadLicenseIndicatorStatus } from "./license-indicator-utils";
 import { LICENSE_STATUS_CHANGED_EVENT } from "@/lib/licenses/constants";
 
 export function LicenseIndicator() {
+	return selfHosted ? <SourceLink /> : <UpgradeIndicator />;
+}
+
+function UpgradeIndicator() {
 	const { t } = useLanguage();
 	const [license, setLicense] = useState<LicenseStatus | null>(null);
 

@@ -1,3 +1,5 @@
+import { coachMax, selfHosted, sourceUrl } from "@/lib/edition";
+import "@fontsource-variable/plus-jakarta-sans";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
@@ -22,7 +24,10 @@ const geistMono = Geist_Mono({
 // Colours are the --background tokens in globals.css (light #f6f8fc, dark #202124).
 // viewportFit "cover" lets the shell reach the notch and home indicator; the env(safe-area-inset-*) padding keeps content clear of them.
 export const viewport: Viewport = {
-	themeColor: [
+	themeColor: coachMax ? [
+		{ media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+		{ media: "(prefers-color-scheme: dark)", color: "#121210" },
+	] : [
 		{ media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
 		{ media: "(prefers-color-scheme: dark)", color: "#202124" },
 	],
@@ -62,8 +67,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 	const messages = locale === DEFAULT_LOCALE ? undefined : await loadServerMessages(locale);
 	const branding = await getHomeBranding();
 	return (
-		<html lang={locale} dir={getDirection(locale)} data-remote-image-proxy="enabled" suppressHydrationWarning>
+		<html data-theme-brand={coachMax ? "coachmax" : undefined} lang={locale} dir={getDirection(locale)} data-remote-image-proxy="enabled" suppressHydrationWarning>
 			<head>
+				{selfHosted && <link rel="license" href={sourceUrl} title="Mailflare source code" />}
 				<script dangerouslySetInnerHTML={{ __html: sidebarBootstrapScript }} />
 				<script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
 				<link rel="icon" href="/api/branding/icon"></link>
