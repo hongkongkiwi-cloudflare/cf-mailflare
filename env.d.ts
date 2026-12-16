@@ -104,6 +104,8 @@ interface CloudflareEnv {
 	CF_VIDEO_SECRET?: string;
 	/** Public origin of this install (https://mail.example.com) when it sits behind a proxy. */
 	APP_URL?: string;
+	/** JSON map of office hostname → app path. Set by the deployment, never committed with an installation. */
+	OFFICE_ALIASES?: string;
 	/** Node runtime only: set when a reverse proxy terminates TLS, so x-forwarded-proto is trusted. */
 	TRUST_PROXY?: string;
 	/** VAPID public key (uncompressed P-256 point, URL-safe base64) for Web Push. */

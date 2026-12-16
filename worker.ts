@@ -34,7 +34,7 @@ export default {
 	async fetch(request: Request, rawEnv: CloudflareEnv, ctx: ExecutionContext) {
 		const requestUrl = new URL(request.url);
 		// Office hosts (office., contacts., calendar., …) forward to the app on the canonical host.
-		const officeTarget = officeRedirect(requestUrl, rawEnv.APP_URL);
+		const officeTarget = officeRedirect(requestUrl, rawEnv.APP_URL, rawEnv.OFFICE_ALIASES);
 		if (officeTarget) return Response.redirect(officeTarget.toString(), 302);
 		// An mta-sts.<domain> host serves the policy file and nothing else of the app.
 		const blocked = guardMtaStsHost({ hostname: requestUrl.hostname, pathname: requestUrl.pathname, method: request.method });
