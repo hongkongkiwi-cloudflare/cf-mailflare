@@ -27,12 +27,16 @@ import { hasValidSessionMutationOrigin } from "./src/lib/auth/origin";
 import { processAgentDraftJob } from "./src/lib/agent/jobs/utils";
 import { handleDavRequest, isDavPath } from "./src/lib/dav/handler";
 import { guardMtaStsHost, isMtaStsHost } from "./src/lib/deliverability/mta-sts";
+import { officeRedirect } from "./src/lib/apps/office-hosts";
 export { RealtimeHub } from "./src/lib/realtime/hub";
 
 export default {
 	async fetch(request: Request, rawEnv: CloudflareEnv, ctx: ExecutionContext) {
-		// An mta-sts.<domain> host serves the policy file and nothing else of the app.
 		const requestUrl = new URL(request.url);
+		// Office hosts (office., contacts., calendar., …) forward to the app on the canonical host.
+		const officeTarget = officeRedirect(requestUrl, rawEnv.APP_URL);
+		if (officeTarget) return Response.redirect(officeTarget.toString(), 302);
+		// An mta-sts.<domain> host serves the policy file and nothing else of the app.
 		const blocked = guardMtaStsHost({ hostname: requestUrl.hostname, pathname: requestUrl.pathname, method: request.method });
 		if (blocked) return blocked;
 		// CalDAV/CardDAV use methods Next route handlers cannot express (PROPFIND, REPORT). They skip the D1 read
